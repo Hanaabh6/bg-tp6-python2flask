@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="table_container">
+        <table id="persons_table">
+            <thead id="entete">
+                <tr>
+                    <th class="col_number">N°</th>
+                    <th class="col_text">Nom</th>
+                    <th class="col_text">Prénom</th>
+                    <th class="col_number">Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!--une boucle for de jinja pour crees autant de <tr> que de personnes  slide 140 -->
+                {% for person in persons %}
+                <tr>
+                    <!-- --calsule dynamique avec la loop.index dans le slide 140 -->
+                    <td class="col_number">{{ loop.index }}</td>
+                    <!-- recuperation de les valeurs slide 140 -->
+                    <td class="col_text">{{ person["nom"] }}</td>
+                    <td class="col_text">{{ person["prenom"] }}</td>
+                    <td class="col_number">{{ person["points"] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <!--ici le resume dans le slide 126 et 128-->
+        <div id="container_summary">
+            <p id="p1">{{ lignes }} ligne(s)</p>
+            <p id="p2"></p>
+            <p id="p3">Total point(s) = {{ points }}</p>
+        </div>
+        <!-- chaque btn a une action et méthode GET (slides 121 et 122)-->
+        <div id="container_btn">
+            <form action="/dataJson" method="GET">
+                <input type="submit" class="btn-consol" value="Console Tableau">
+            </form>
+            <form action="/formDelete" method="GET">
+                <input type="submit" class="btn-del" value="Supprimer">
+            </form>
+            <form action="/formAdd" method="GET">
+                <input type="submit" class="btn-add" value="Ajouter">
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>

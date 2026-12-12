@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="boite">
+
+        <!-- form envoie ses donner vers la route et une methode post dans le slide 121 et 131 -->
+         
+        <form action="/addPerson" method="POST" id="main_form">
+
+            <!-- chaque champ a name cest comme une var dans le slide 132-->
+             
+            <p class="form_group">
+                <label class="form_label">Nom:</label>
+                <input type="text" id="form_nom" name="nom" class="form_field" required>
+            </p>
+
+            <p class="form_group">
+                <label class="form_label">Prénom:</label>
+                <input type="text" id="form_prenom" name="prenom" class="form_field" required>
+            </p>
+
+            <p class="form_group">
+                <label class="form_label">Points:</label>
+                <input type="number" id="form_points" name="points" class="form_field" required>
+            </p>
+        </form>
+
+        <!-- le btn annuler cest un form a une route vide une methode get dans le silde 122 -->
+        <div class="boutons">
+            <input type="submit" form="main_form" class="btn-bleu" value="Ajouter">
+            <form action="/" method="GET">
+            <input type="submit" class="btn-bleu" value="Annuler">
+        </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
